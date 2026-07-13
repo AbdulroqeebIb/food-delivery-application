@@ -1,0 +1,70 @@
+/* ==========================================================================
+   0. FONT IMPORT (Must be at the very top of the file)
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* ==========================================================================
+   1. GLOBAL DESIGN TOKENS (:root)
+   ========================================================================== */
+:root {
+  /* Core Brand Colors */
+  --bg-dark-blue: #03081f; /* Main app background */
+  --primary-orange: #fc8019; /* Buttons, links, primary highlights */
+  --primary-orange-light: #fdf0e6; /* Light orange tint if needed */
+
+  /* Text & Neutral Colors */
+  --text-white: #ffffff;
+  --text-black: #000000;
+  --text-gray-light: #fff;
+  --text-gray-muted: #a5a5a5; /* Secondary descriptions/subtexts */
+  --border-gray: #e2e8f0;
+
+  /* Component Backgrounds */
+  --bg-card-dark: #12172d; /* How it works cards / FAQ backgrounds */
+  --bg-input-light: #f3f4f6; /* Email input field inside footer */
+
+  /* Restaurant Grid Custom Brand Colors */
+  --brand-mcdonalds: #fc8019; /* Orange backdrop */
+  --brand-papajohns: #316847; /* Green backdrop */
+  --brand-kfc: #bf2026; /* Red backdrop */
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Poppins", sans-serif; /* Applies Poppins globally across the app */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f4f4f5; /* Light browser canvas background */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+/* Base interactive elements reset */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+}
+
+input {
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
