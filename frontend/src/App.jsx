@@ -3,6 +3,7 @@ import "./App.css";
 
 // Import your actual images here:
 import logoImg from "./assets/LOGO 1.png";
+import logoImgg from "./assets/LOGO 2.png";
 import menuIconImg from "./assets/Menu.png";
 import avatarImg from "./assets/Ellipse 9.png";
 import cartIconImg from "./assets/Shopping Basket.png";
@@ -69,7 +70,8 @@ export default function App() {
           Order restaurant food, takeaway and groceries.
         </p>
         <h2 className="hero-title">
-          Feast Your Senses, <br />
+          Feast Your Senses,
+          <br />
           <span>Fast and Fresh</span>
         </h2>
         <p className="hero-instruction">
@@ -218,9 +220,13 @@ export default function App() {
       <section className="download-banner">
         <div className="banner-content">
           <h2>
-            Ordering is more <br />
-            <span className="highlight-text">Personalised & Instant</span>
+            Order<span className="uk-badge">.UK</span>ing is more
           </h2>
+          <h3 className="highlight-text">
+            <span className="orange-underline">Personalised</span>
+            <span>& Instant</span>
+          </h3>
+
           <p>Download the Order.uk app for faster ordering</p>
 
           <div className="app-badges">
@@ -243,13 +249,17 @@ export default function App() {
       </section>
 
       <section className="partner-banner">
+        {/* Top White Pill Badge */}
+        <div className="partner-top-badge">Earn more with lower fees</div>
+
+        {/* Text & Button Overlay */}
         <div className="partner-overlay-content">
-          <p className="partner-sub">Earn more with lower fees</p>
           <span className="partner-tag">Signup as a business</span>
           <h2 className="partner-title">Partner with us</h2>
           <button className="partner-btn">Get Started</button>
         </div>
 
+        {/* Background Image Container */}
         <div className="partner-image-container">
           <img
             src={chefImg}
@@ -260,21 +270,25 @@ export default function App() {
       </section>
 
       {/* 10. RIDE WITH US BANNER */}
-      <section className="rider-banner-container">
-        {
-          /* Using the full card image approach here too! */
-          <div className="partner-overlay-content">
-            <p className="partner-sub">Avail exclusive perks</p>
-            <span className="partner-tag">Signup as a business</span>
-            <h2 className="partner-title">Ride with us</h2>
-            <button className="partner-btn">Get Started</button>
-          </div>
-        }
-        <img
-          src={riderCardImg}
-          alt="Ride with us - Signup as a rider"
-          className="rider-card-full-img"
-        />
+      <section className="rider-banner">
+        {/* Top White Pill Badge */}
+        <div className="rider-top-badge">Avail exclusive perks</div>
+
+        {/* Text & Button Overlay */}
+        <div className="rider-overlay-content">
+          <span className="rider-tag">Signup as a rider</span>
+          <h2 className="rider-title">Ride with us</h2>
+          <button className="rider-btn">Get Started</button>
+        </div>
+
+        {/* Background Image Container */}
+        <div className="rider-image-container">
+          <img
+            src={riderCardImg}
+            alt="Ride with us - Signup as a rider"
+            className="rider-img"
+          />
+        </div>
       </section>
 
       {/* 11. FAQ ACCORDION SECTION */}
@@ -319,7 +333,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 12. HOW IT WORKS SECTION */}
+      {/* 12. HOW IT WORKS & OVERVIEW SECTION */}
       <section className="how-it-works-section">
         {/* Card 1: Place an Order */}
         <div className="work-step-card">
@@ -357,13 +371,10 @@ export default function App() {
               className="step-illustration"
             />
           </div>
-          <p>Receive your food hot and fresh at your doorstep</p>
+          <p>Receive your order at a lighting fast speed!</p>
         </div>
-      </section>
 
-      {/* 13. STATS AND OVERVIEW SECTION */}
-      <section className="overview-stats-section">
-        {/* The dark blue overview text block */}
+        {/* Overview Text Block Inside Navy Container */}
         <div className="overview-text-container">
           <p>
             Order.UK simplifies the food ordering process. Browse through our
@@ -371,8 +382,10 @@ export default function App() {
             Your delicious meal will be on its way to your doorstep in no time!
           </p>
         </div>
+      </section>
 
-        {/* The bright orange stats block */}
+      {/* 13. STATS SECTION */}
+      <section className="overview-stats-section">
         <div className="stats-orange-box">
           {/* Stat 1 */}
           <div className="stat-item">
@@ -395,6 +408,14 @@ export default function App() {
             <h2>690+</h2>
             <p>Restaurants Partnered</p>
           </div>
+
+          <hr className="stat-divider" />
+
+          {/* Stat 4 */}
+          <div className="stat-item">
+            <h2>17,457+</h2>
+            <p>Food items</p>
+          </div>
         </div>
       </section>
 
@@ -402,9 +423,11 @@ export default function App() {
       <footer className="main-footer">
         {/* 1. Logo & Badges */}
         <div className="footer-brand-section">
-          <h2 className="footer-logo">
-            Order<span>.uk</span>
-          </h2>
+          <img
+            src={logoImgg} /* or "./src/assets/logo.png" */
+            alt="Order.uk Logo"
+            className="footer-logo-img"
+          />
           <div className="footer-badges">
             <img
               src={appBadgesImg}
@@ -443,7 +466,12 @@ export default function App() {
           <a href="#instagram">
             <img src="./src/assets/Instagram.png" alt="Instagram" />
           </a>
-          {/* Add your TikTok and Snapchat icons here if you downloaded them! */}
+          <a href="#snapchat">
+            <img src="./src/assets/Snapchat.png" alt="Snapchat" />
+          </a>
+          <a href="#tiktok">
+            <img src="./src/assets/TikTok.png" alt="TikTok" />
+          </a>
         </div>
 
         {/* 4. Legal Pages Links */}

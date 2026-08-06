@@ -1,15 +1,9 @@
-/* ==========================================================================
-   0. FONT IMPORT (Must be at the very top of the file)
-   ========================================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
-/* ==========================================================================
-   1. GLOBAL DESIGN TOKENS (:root)
-   ========================================================================== */
 :root {
   /* Core Brand Colors */
   --bg-dark-blue: #03081f; /* Main app background */
-  --primary-orange: #fc8019; /* Buttons, links, primary highlights */
+  --primary-orange: #fc8a06; /* Buttons, links, primary highlights */
   --primary-orange-light: #fdf0e6; /* Light orange tint if needed */
 
   /* Text & Neutral Colors */
@@ -24,14 +18,11 @@
   --bg-input-light: #f3f4f6; /* Email input field inside footer */
 
   /* Restaurant Grid Custom Brand Colors */
-  --brand-mcdonalds: #fc8019; /* Orange backdrop */
+  --brand-mcdonalds: #fc8a06; /* Orange backdrop */
   --brand-papajohns: #316847; /* Green backdrop */
   --brand-kfc: #bf2026; /* Red backdrop */
 }
 
-/* ==========================================================================
-   2. GLOBAL RESET
-   ========================================================================== */
 * {
   margin: 0;
   padding: 0;
@@ -67,4 +58,1166 @@ button {
 input {
   outline: none;
   font-family: "Poppins", sans-serif;
+}
+
+#root,
+.App {
+  max-width: 390px; /* Standard Figma mobile layout width */
+  width: 100%;
+  margin: 0 auto; /* Centers the entire app container on your screen */
+  background-color: #ffffff;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+
+.mobile-container {
+  width: 100%; /* Let it fill up to #root's 390px */
+  min-height: 100vh; /* Spans full viewport height minimum */
+  height: auto; /* Lets content stretch the page naturally */
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 30px;
+  box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden; /* Changed from overflow: hidden so content isn't cut off */
+  display: flex;
+  flex-direction: column;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 24px 24px 16px 24px;
+}
+
+.status-bar {
+  display: flex;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.profile-section,
+.cart-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  padding: 14px 0;
+}
+
+.profile-section {
+  background-color: var(--primary-orange);
+}
+
+.cart-section {
+  background-color: #028643;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ffffff;
+}
+
+.cart-icon {
+  width: 24px;
+  height: auto;
+}
+
+.username,
+.cart-price {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.location-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.location-icon {
+  width: 16px;
+  height: auto;
+}
+
+.hero {
+  background-color: #03081f;
+  border-radius: 20px;
+  padding: 32px 24px;
+  margin: 0 16px 32px 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hero-sub {
+  color: #ffffff;
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 0 0 12px 0;
+}
+
+.hero-title {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+}
+
+.hero-title span {
+  color: var(--primary-orange);
+}
+
+.hero-instruction {
+  color: #ffffff;
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 0 0 24px 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 120px;
+  padding: 0 60px 0 20px;
+  width: 293px;
+  height: 57px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-btn {
+  background-color: var(--primary-orange);
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  width: 49px; /* Exact height of the box */
+  height: 49px; /* Exact height of the box */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  margin-right: -4px; /* Shifting it outside the right edge slightly */
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #000000;
+  flex: 1;
+  background: transparent;
+}
+.search-box input::placeholder {
+  color: #838383;
+}
+
+.search-btn {
+  background-color: var(--primary-orange);
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  width: 57px; /* Exact matching height of the box */
+  height: 57px; /* Exact matching height of the box */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.search-btn:hover {
+  background-color: #ff6b00;
+}
+
+.search-btn img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.button-icon {
+  width: 12px;
+  height: auto;
+}
+/* --- OFFERS SECTION HEADER --- */
+.offers-section {
+  padding: 0 16px;
+  /* margin-top: 24px; */
+}
+
+.offers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Vertically centers the text and the button */
+  gap: 8px; /* Prevents them from colliding */
+  margin-bottom: 24px;
+}
+
+.offers-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #03081f;
+  margin: 0;
+  white-space: nowrap; /* Prevents the text from wrapping to the next line */
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1.5px solid #03081f;
+  border-radius: 100px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #03081f;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 32px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.button-icon {
+  width: 12px; /* Scaled down icon to match smaller button */
+  height: 12px;
+  display: flex;
+  align-items: center;
+}
+
+/* --- CARDS CONTAINER (Horizontal Scroll) --- */
+.discount-cards-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto; /* Enables horizontal scrolling on mobile screens */
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Hides scrollbar for a cleaner look while keeping native touch scrolling */
+.discount-cards-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- INDIVIDUAL DISCOUNT CARD --- */
+.discount-card {
+  position: relative; /* Acts as the anchor for the floating badge */
+  flex-shrink: 0;
+  width: 155px; /* Perfect width for a double-card mobile layout scroll */
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Pushes the text block neatly below the image */
+}
+
+.card-food-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px; /* Applies the rounded corners directly to the image */
+}
+
+/* --- FLOATING BADGE (-17%) --- */
+.badge {
+  position: absolute;
+  top: -1px;
+  right: 19px;
+  background-color: #03081f;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px; /* Clean rectangular proportions */
+  border-radius: 0 0 4px 4px;
+  z-index: 10;
+}
+
+/* --- CARD TEXT INFO (BELOW IMAGE) --- */
+.card-info {
+  padding: 2px 0 0 2px; /* Aligns text with the left edge of the image */
+  text-align: left;
+}
+
+.restaurant-tag {
+  font-size: 11px;
+  color: var(--primary-orange, #ff6b00);
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.card-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #03081f;
+  margin: 0;
+  line-height: 1.3;
+}
+/* --- POPULAR CATEGORIES SECTION --- */
+.categories-section {
+  padding: 0 16px;
+  margin-top: 36px;
+  background-color: #f9f9f9; /* Matches the light gray background section in Figma */
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #03081f;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* --- THE 2-COLUMN GRID --- */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    1fr
+  ); /* Creates two equal columns side-by-side */
+  gap: 16px; /* Space between the cards */
+}
+
+/* --- INDIVIDUAL CATEGORY CARD --- */
+.category-item {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden; /* Clips the image and bottom text block cleanly */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.03); /* Subtle premium shadow */
+  height: 211px; /* Ensures the card stretches to fill the grid cell */
+}
+
+/* --- CARD IMAGE --- */
+.category-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #fbf5e6; /* Fallback light background for the food plates */
+}
+
+/* --- BOTTOM NAVY TEXT CONTAINER --- */
+.category-text {
+  background-color: #03081f;
+  height: 40px;
+  padding: 5px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.category-text h5 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff6b00; /* Crisp primary orange title */
+  padding-top: 0.7rem;
+  /* margin: 0 0 2px 0; */
+}
+
+.category-text p {
+  font-size: 11px;
+  font-weight: 400;
+  color: #ffffff; /* Crisp white restaurant count */
+  padding-bottom: 0.5rem;
+  /* margin: 2px 0 0 0; */
+}
+
+/* --- POPULAR RESTAURANTS SECTION --- */
+.restaurants-section {
+  padding: 0 16px;
+  margin-top: 32px;
+}
+
+/* Horizontal scrolling track matching the category list scroll style */
+.restaurants-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.restaurants-grid::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+/* --- INDIVIDUAL RESTAURANT CARD CONTAINER --- */
+.restaurant-card-logo {
+  flex-shrink: 0;
+  width: 122px; /* Locked pixel width matching Figma */
+  height: 156px; /* Locked pixel height matching total card size */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Logo image styling */
+.restaurant-card-logo img {
+  width: 100%;
+  height: 104px; /* Fills top green/red block (matches ~103.79px from Figma) */
+  object-fit: cover;
+  /* padding: 12px; */
+  display: block;
+}
+
+/* Bottom Text Bar */
+.restaurant-card-logo span {
+  background-color: #ff6b00; /* Solid orange block */
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  height: 52px; /* Fills bottom remaining height (156px - 104px = 52px) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+/* --- DOWNLOAD APP BANNER --- */
+.download-banner {
+  background-color: #f2f2f5;
+  margin: 32px 16px;
+  border-radius: 16px;
+  padding: 30px 20px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  /* height: 420px; */
+  box-sizing: border-box;
+}
+
+.banner-content {
+  width: 100%;
+}
+
+/* Heading Line 1: "Order.UKing is more" */
+.banner-content h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #03081f !important;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+  display: block;
+  text-align: center;
+}
+
+/* Vertical Orange .UK Badge */
+.uk-badge {
+  background-color: #ff6b00;
+  color: #000000 !important;
+  font-size: 7px;
+  font-weight: 700;
+  padding: 1px;
+  /* border-radius: 3px; */
+  display: inline-block;
+  vertical-align: middle;
+  writing-mode: sideways-lr; /* Rotates .UK text vertically like Figma */
+  text-transform: uppercase;
+  /* height: 18px;
+  width: 10px; */
+  margin: 0 1px;
+  line-height: 1.1;
+  transform: translateY(-1px);
+}
+
+/* Heading Line 2: "Personalised & Instant" */
+.highlight-text {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 4px 0 16px 0;
+  color: #03081f !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Crisp Custom Orange Underline for "Personalised" */
+.orange-underline {
+  color: #ff6b00 !important;
+  position: relative;
+  display: inline-block;
+}
+
+.orange-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 3px; /* Clean, bold orange line */
+  background-color: #ff6b00;
+  border-radius: 2px;
+}
+
+/* Subtext description */
+.banner-content p {
+  font-size: 12px;
+  color: #03081f !important;
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+/* App Store Badges Wrapper */
+.app-badges {
+  margin-bottom: 20px;
+}
+
+.badges-combined-img {
+  max-width: 210px;
+  height: auto;
+}
+
+/* Banner Image Container & Person Drop-Shadow */
+.banner-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.promo-people-img {
+  width: 90%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(-8px -6px 12px rgba(0, 0, 0, 0.3));
+}
+
+.badges-combined-img {
+  max-width: 210px; /* Scale down the App/Google store badges slightly */
+  height: auto;
+}
+
+/* Banner Image Container */
+.banner-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: auto; /* Pushes the image container to lock at the very bottom */
+}
+
+.promo-people-img {
+  width: 85%; /* Keeps the image proportional to the container */
+  max-width: 220px; /* Hard stop to prevent the couple from growing too massive */
+  height: auto;
+  display: block;
+}
+
+/* --- PARTNER BANNER CONTAINER --- */
+.partner-banner {
+  position: relative;
+  margin: 16px;
+  height: 200px;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 0 16px 16px;
+  box-sizing: border-box;
+  background-color: #03081f;
+}
+
+/* Background Chef Image */
+.partner-image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.partner-chef-img,
+.rider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 30%;
+  display: block;
+}
+.partner-image-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(3, 8, 31, 0.75) 0%,
+    rgba(3, 8, 31, 0.2) 60%,
+    rgba(3, 8, 31, 0) 100%
+  );
+}
+/* --- TOP WHITE BADGE --- */
+.partner-top-badge {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: #03081f;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: 0 0 0.3rem 0.3rem; /* Rounded bottom-right corner matching Figma */
+  margin-top: 0px;
+  margin-left: 12px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* --- OVERLAY TEXT & BUTTON CONTENT --- */
+.partner-overlay-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto; /* Pushes text & button towards the bottom */
+  /* margin-bottom: 8px; */
+}
+
+.partner-tag,
+.rider-tag {
+  color: #ff6b00;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.partner-title,
+.rider-title {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  line-height: 1.1;
+  text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4); /* Ensures title stays readable over image */
+  letter-spacing: -0.3px;
+}
+
+.partner-btn,
+.rider-btn {
+  background-color: #ff6b00;
+  color: #ffffff;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.partner-btn:hover {
+  background-color: #e05e00;
+  transform: translateY(-1px);
+}
+
+/* --- RIDER BANNER CONTAINER --- */
+.rider-banner {
+  position: relative;
+  margin: 16px;
+  height: 210px;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 0 16px 16px;
+  box-sizing: border-box;
+}
+
+/* Background Rider Image */
+.rider-image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* .rider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+} */
+
+/* Dark Gradient Overlay for sharp text contrast on top of yellow bg */
+.rider-image-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(3, 8, 31, 0.8) 0%,
+    rgba(3, 8, 31, 0.35) 55%,
+    rgba(3, 8, 31, 0) 100%
+  );
+}
+
+/* --- TOP WHITE BADGE --- */
+.rider-top-badge {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: #03081f;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 10px;
+  margin-top: 0px;
+  margin-left: 12px;
+  border-radius: 0 0 0.3rem 0.3rem;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- OVERLAY CONTENT --- */
+.rider-overlay-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto;
+}
+
+/* .rider-title {
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+} */
+
+/* .rider-btn {
+  background-color: #ff6b00;
+  color: #ffffff;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+} */
+
+.rider-btn:hover {
+  background-color: #e05e00;
+}
+
+/* ==========================================
+   11. FAQ ACCORDION SECTION
+   ========================================== */
+.faq-section {
+  padding: 32px 10px;
+  text-align: center;
+}
+
+.faq-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #03081f;
+  margin-bottom: 24px;
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item {
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Active Pill Button ("How does Order.UK work?") */
+.faq-question-btn {
+  background-color: #ff6b00;
+  color: #03081f;
+  border: none;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 30px; /* Full pill shape */
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0px 4px 12px rgba(255, 107, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.faq-question-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Inactive Questions Text */
+.faq-question-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #03081f;
+  margin: 6px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-question-text:hover {
+  color: #ff6b00;
+}
+/* ==========================================
+   12. HOW IT WORKS & OVERVIEW SECTION
+   ========================================== */
+.how-it-works-section {
+  background-color: #03081f; /* Dark Navy container background from Figma */
+  margin: 24px 16px;
+  padding: 40px 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Individual Step Card */
+.work-step-card {
+  background-color: #d9d9d9; /* Light grey card background */
+  border-radius: 12px;
+  padding: 32px 20px 24px 20px;
+  width: 238px;
+  height: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.work-step-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #03081f;
+  margin: 0 0 12px 0;
+}
+
+.step-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+  height: 90px;
+}
+
+.step-illustration {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+}
+
+.work-step-card p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #03081f;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Overview Text Block (Inside Dark Navy Wrapper) */
+.overview-text-container {
+  max-width: 310px;
+  text-align: center;
+  margin-top: 8px;
+  padding: 0 8px;
+}
+
+.overview-text-container p {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.overview-stats-section {
+  width: 100%;
+  padding: 0 16px;
+  margin: 24px 0 40px 0;
+  box-sizing: border-box;
+}
+
+.stats-orange-box {
+  background-color: #fc8a06; /* Figma Orange */
+  border-radius: 12px;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0px 6px 20px rgba(255, 107, 0, 0.25);
+}
+
+.stat-item {
+  text-align: center;
+  width: 100%;
+}
+
+.stat-item h2 {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 400;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.stat-item p {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* White horizontal dividers between stats */
+.stat-divider {
+  width: 85%;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  margin: 0;
+}
+
+.main-footer {
+  background-color: #d9d9d9; /* Light grey/off-white background wrapper in Figma */
+  background: #e8e8e8; /* Subtle background tint */
+  padding: 32px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* gap: 24px; */
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 1. Logo & Badges */
+.footer-brand-section,
+.footer-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.footer-logo-img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.footer-badges-img {
+  max-width: 220px;
+  height: auto;
+}
+
+.company-info {
+  font-size: 11px;
+  color: #03081f;
+  margin: 0;
+  max-width: 260px;
+  line-height: 1.4;
+  padding-bottom: 3.5rem;
+}
+
+/* 2. Newsletter Form */
+/* .footer-newsletter {
+  width: 100%;
+  max-width: 374px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+} */
+
+.footer-newsletter h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #03081f;
+  margin: 0;
+}
+
+.subscribe-form {
+  position: relative;
+  width: 89%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #d9d9d9;
+  border-radius: 120px;
+  overflow: hidden;
+  /* padding: 1px; */
+}
+
+.email-input {
+  border: none;
+  background: transparent;
+  padding: 0 12px 0 18px;
+  width: 100%;
+  height: 100%;
+  font-size: 13px;
+  outline: none;
+  color: #03081f;
+}
+.email-input::placeholder {
+  color: #838383;
+}
+
+.subscribe-btn {
+  background-color: #fc8a06; /* Figma Orange */
+  color: #ffffff;
+  border: none;
+  border-radius: 120px;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2 ease;
+}
+.subscribe-btn:hover {
+  opacity: 0.9;
+}
+.spam-notice {
+  font-size: 11px;
+  color: #03081f;
+  margin: 0;
+}
+
+.spam-notice a {
+  color: #03081f;
+  text-decoration: underline;
+}
+
+/* 3. Social Media Icons */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0;
+}
+
+.footer-socials img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* 4 & 5. Footer Links */
+.footer-links {
+  width: 100%;
+  text-align: left; /* 👈 Left-aligns headings & links */
+  padding: 0 28px; /* Gives clean breathing room from left border */
+  margin-top: 20px;
+  box-sizing: border-box;
+}
+.footer-links h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #03081f;
+  margin: 0 0 12px 0;
+  text-align: left;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start; /* Keeps list items stacked to the left */
+}
+
+.footer-links a {
+  text-decoration: underline;
+  color: #03081f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* 6. Copyright Bar */
+.footer-copyright {
+  background-color: #03081f; /* Figma Dark Navy Box */
+  width: 100%;
+  padding: 16px 20px;
+  margin-top: 32px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.footer-copyright p {
+  font-size: 12px;
+  color: #ffffff; /* White text over dark background */
+  margin: 0;
+  font-weight: 400;
 }
