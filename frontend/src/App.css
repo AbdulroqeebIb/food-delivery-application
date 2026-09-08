@@ -1221,3 +1221,205 @@ input {
   margin: 0;
   font-weight: 400;
 }
+
+/* --- 4. RESTAURANT HERO IMAGE --- */
+
+.restaurant-body {
+  background-color: rgba(226, 226, 226, 0.9); /* Figma: E2E2E2 @ 90% */
+  border-radius: 12px;
+  margin: 0 16px 16px 16px;
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+/* --- 4. RESTAURANT HERO IMAGE --- */
+.restaurant-hero {
+  padding: 16px 16px 0 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.restaurant-hero-frame {
+  position: relative;
+  width: 100%; /* Spans full width inside the body padding */
+  max-width: 280px; /* Constrains image nicely while matching Figma proportions */
+  margin: 0 auto;
+}
+
+.restaurant-hero-img {
+  width: 100%;
+  aspect-ratio: 228 / 142;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Rating Badge Position & Dimension Fix */
+.rating-badge {
+  position: absolute;
+  left: 10px;
+  bottom: -18px; /* Pulls more of the badge down outside the hero image */
+  width: 53px;
+  height: 62px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+/* Lighter Font Weight for 3.4 */
+.rating-score {
+  font-size: 20px;
+  font-weight: 500; /* Reduced from bold/800 to match Figma's regular weight */
+  color: #03081f;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  margin: 1px 0 2px 0;
+}
+
+.rating-stars .star {
+  font-size: 7px; /* Scaled down to fit 5 stars across 53px width */
+  line-height: 1;
+}
+
+.rating-stars .star.filled {
+  color: #fc8a06;
+}
+
+.rating-stars .star.half {
+  background: linear-gradient(90deg, #fc8a06 50%, #e0e0e0 50%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rating-stars .star.empty {
+  color: #e0e0e0;
+}
+
+.rating-count {
+  font-size: 7px;
+  font-weight: 400;
+  color: #838383;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* --- 5. OPEN UNTIL BANNER --- */
+.open-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #fc8a06; /* Direct orange hex matching Figma */
+  border-radius: 12px;
+  margin: 34px 16px 16px 16px; /* Top margin of 34px creates correct clearance for the badge */
+  padding: 12px 16px;
+}
+
+.open-banner-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.open-banner span {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* --- 6. RESTAURANT INFO --- */
+.restaurant-info {
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.restaurant-subtitle {
+  font-size: 13px;
+  color: #838383;
+  margin: 0 0 4px 0;
+}
+
+.restaurant-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #03081f;
+  margin: 0;
+}
+
+/* --- 7. INFO PILLS --- */
+.restaurant-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.meta-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #03081f;
+  border-radius: 100px;
+  padding: 12px 16px;
+}
+
+.meta-pill-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.meta-pill span {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* --- 8. MENU SEARCH --- */
+.menu-search {
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+
+.menu-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 100px;
+  padding: 12px 16px;
+}
+
+.menu-search-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.menu-search-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  color: #03081f;
+  background: transparent;
+}
+
+.menu-search-box input::placeholder {
+  color: #838383;
+}
+
+/* --- 9. MENU LIST SECTION HEADING --- */
+.menu-list-section {
+  padding: 0 16px 24px 16px;
+}
